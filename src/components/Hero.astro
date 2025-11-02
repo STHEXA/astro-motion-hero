@@ -1,0 +1,49 @@
+---
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-fadein">Create Motion with Astro</h1>
+    <p class="hero-fadein">Lightweight, smooth, and easy to implement animations.</p>
+    <button class="hero-fadein">Get Started</button>
+  </div>
+</section>
+
+<script>
+  import { animate, stagger } from "motion";
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".hero-fadein");
+    animate(
+      Array.from(elements),
+      { opacity: [0, 1], y: [30, 0], scale: [0.98, 1] },
+      { duration: 0.8, delay: stagger(0.2), easing: "ease-out" } as any
+    );
+  });
+</script>
+
+<style>
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, #20222c, #3e497a);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+.hero-content {
+  max-width: 600px;
+}
+button {
+  margin-top: 1.5rem;
+  background: #fff;
+  color: #3e497a;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>

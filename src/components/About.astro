@@ -1,0 +1,100 @@
+---
+const { title = "About" } = Astro.props;
+---
+
+<section class="about-wrap">
+  <h2 class="title">{title}</h2>
+  <p class="text">画面内に要素が入ったときにアニメーションが発火するよ〜</p>
+  <p class="left">左から失礼〜</p>
+  <p class="right">右から失礼〜</p>
+</section>
+
+<script>
+  import { animate, inView } from "motion";
+  window.addEventListener("DOMContentLoaded", () => {
+    inView(
+      ".about-wrap",
+      (el) => {
+        animate(el, { opacity: [0,1] }, { duration: 0.9 });
+      },
+      { amount: 0.2 }
+    );
+    inView(
+      "h2",
+      (el) => {
+            animate(
+            el,
+            { opacity: [0,1], y: [100, 0] },
+            {
+                duration: 0.9,
+                easing: [0.17, 0.55, 0.55, 1],
+            } as any
+        )
+      },
+      { amount: 0.5 }
+    );
+    inView(
+      ".text",
+      (el) => {
+            animate(
+            el,
+            { color: '#fff', },
+            {
+                duration: 0.9,
+                easing: [0.17, 0.55, 0.55, 1],
+            } as any
+        )
+      },
+      { amount: 0.5 }
+    );
+    inView(
+      ".left",
+      (el) => {
+            animate(
+            el,
+            { opacity: [0,1], x: [-100, 0] },
+            {
+                duration: 0.9,
+                easing: [0.17, 0.55, 0.55, 1],
+            } as any
+        )
+      },
+      { amount: 0.5 }
+    );
+    inView(
+      ".right",
+      (el) => {
+            animate(
+            el,
+            { opacity: [0,1], x: [100, 0] },
+            {
+                duration: 0.9,
+                easing: [0.17, 0.55, 0.55, 1],
+            } as any
+        )
+      },
+      { amount: 0.5 }
+    );
+  });
+</script>
+
+<style>
+  .about-wrap {
+    padding-top: 400px;
+    height: 100vh;
+    background-color: cadetblue;
+    display: flex;
+    flex-direction: column;
+    gap: 170px;
+    justify-content: center;
+    align-items: center;
+      opacity: 0;
+  }
+  .title {
+    font-size: 50px;
+  }
+  p {
+    font-size: 30px;
+    font-weight: 700;
+  }
+</style>
